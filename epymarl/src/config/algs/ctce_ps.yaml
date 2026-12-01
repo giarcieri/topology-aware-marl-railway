@@ -1,0 +1,57 @@
+# CTCE-PS: multi-agent PPO with a centralized actor (baseline).
+# A single MLP maps the concatenated observations of all sections to the actions of all sections; the critic uses
+# the global state and the one-hot agent ID. The input size depends on the number of sections.
+
+# --- pymarl options ---
+runner: "parallel"
+mac: "basic_mac"
+batch_size_run: 10
+test_nepisode: 10
+test_interval: 10000
+test_greedy: True
+log_interval: 100
+runner_log_interval: 100
+learner_log_interval: 100
+t_max: 10000000
+use_cuda: False
+buffer_cpu_only: True
+
+# --- Logging options ---
+use_tensorboard: False
+save_model: False
+save_model_interval: 500000
+checkpoint_path: ""
+evaluate: False
+render: False
+load_step: 0
+save_replay: False
+local_results_path: "results"
+
+# --- MAPPO specific parameters ---
+action_selector: "multinomial"
+mask_before_softmax: True
+buffer_size: 50
+batch_size: 10
+target_update_interval_or_tau: 10
+lr: 0.00013
+
+# --- agent specific parameters ---
+obs_agent_id: False
+obs_last_action: False
+obs_individual_obs: False
+
+# --- Experiment running params ---
+agent_output_type: "pi_logits"
+learner: "ppo_learner"
+entropy_coef: 0.1
+use_rnn: False
+standardise_returns: True
+standardise_rewards: True
+q_nstep: 6
+critic_type: "cv_critic"
+agent: "ctce"
+epochs: 4
+eps_clip: 0.2
+name: "ctce_ps"
+
+hidden_dim: 200

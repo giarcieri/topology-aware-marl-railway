@@ -1,0 +1,57 @@
+# IAC-PS: independent actor-critic (IPPO) with parameter sharing (baseline).
+# Actor and critic see only the observation of their own section; with obs_agent_id: False the policy can be
+# deployed on graphs of any size. Trained on a single-section graph, it is the Independent Agent of the paper.
+
+# --- pymarl options ---
+runner: "parallel"
+mac: "basic_mac"
+batch_size_run: 10
+test_nepisode: 10
+test_interval: 10000
+test_greedy: True
+log_interval: 100
+runner_log_interval: 100
+learner_log_interval: 100
+t_max: 10000000
+use_cuda: False
+buffer_cpu_only: True
+
+# --- Logging options ---
+use_tensorboard: False
+save_model: True
+save_model_interval: 500000
+checkpoint_path: ""
+evaluate: False
+render: False
+load_step: 0
+save_replay: False
+local_results_path: "results"
+
+# --- IPPO specific parameters ---
+action_selector: "multinomial"
+mask_before_softmax: True
+buffer_size: 50
+batch_size: 10
+target_update_interval_or_tau: 10
+lr: 0.00013
+
+# --- agent specific parameters ---
+agent: "rnn"
+obs_agent_id: False          # Include agent ID in observation (one-hot encoded)
+obs_last_action: False
+obs_individual_obs: False
+
+# --- Experiment running params ---
+agent_output_type: "pi_logits"
+learner: "ppo_learner"
+entropy_coef: 0.1
+standardise_returns: True
+standardise_rewards: True
+use_rnn: False
+q_nstep: 6
+critic_type: "ac_critic"
+epochs: 4
+eps_clip: 0.2
+name: "iac_ps"
+
+hidden_dim: 100

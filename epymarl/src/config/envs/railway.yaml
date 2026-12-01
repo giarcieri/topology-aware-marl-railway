@@ -1,0 +1,23 @@
+env: "railway"
+
+env_args:
+  key: "railway"                              # run name tag
+  graph_file_json: "graphs/synthetic_train"   # training graph (directory with graph.json), relative to the repo root
+  params_file: "configs/env_params.json"      # posterior means of the deterioration model
+  rewards_args:                               # normalized costs (per metre of track) and safety region
+    "thresholds": [4., 5.]                    # semi-axes of the admissible region for (D1, D2), mm
+    "cost_threshold": 900                     # condition penalty Omega (c.u.)
+    "n": 2.5                                  # exponent of the superellipse
+    "fixed_cost_tamping": 0.017
+    "variable_cost_tamping": 0.030
+    "rate_of_decay_tamping": 0.55             # beta, grouping exponent of tamping
+    "fixed_cost_renewal": 1
+    "variable_cost_renewal": 3.1
+    "rate_of_decay_renewal": 0.45             # beta, grouping exponent of renewal
+  max_timesteps: 50                           # 50 decision epochs of six months = 25 years
+  node_length: 150                            # metres of track per section
+  n_actions: 4
+  n_obs: 2
+  sum_rewards: False
+  seed: 0
+  reward_mode: "local"                        # "local" (paper), "global" or "neighborhood"

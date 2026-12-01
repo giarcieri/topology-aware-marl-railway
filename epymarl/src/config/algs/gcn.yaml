@@ -1,0 +1,64 @@
+# GCN: multi-agent PPO with topology-aware Graph Convolutional Network actor and critic (proposed method).
+# Actor and critic each use their own GCN encoder (message passing over the track graph, static graph features);
+# a per-section head outputs the action logits / value.
+# The policy has no agent IDs and can be deployed on graphs of any size.
+
+# --- pymarl options ---
+runner: "parallel"
+mac: "basic_mac"
+batch_size_run: 10
+test_nepisode: 10
+test_interval: 10000
+test_greedy: True
+log_interval: 100
+runner_log_interval: 100
+learner_log_interval: 100
+t_max: 10000000
+use_cuda: False
+buffer_cpu_only: True
+
+# --- Logging options ---
+use_tensorboard: False
+save_model: True
+save_model_interval: 500000
+checkpoint_path: ""
+evaluate: False
+render: False
+load_step: 0
+save_replay: False
+local_results_path: "results"
+
+# --- MAPPO specific parameters ---
+buffer_size: 50
+batch_size: 10
+target_update_interval_or_tau: 10
+lr: 0.00013
+
+# --- Agent parameters ---
+agent: "actor_gnn"
+hidden_dim: 100
+obs_agent_id: False
+obs_last_action: False
+obs_individual_obs: False
+
+# --- Experiment running params ---
+name: "gcn"
+action_selector: "multinomial"
+mask_before_softmax: True
+obs_individual_obs: False
+agent_output_type: "pi_logits"
+learner: "ppo_learner"
+entropy_coef: 0.1
+standardise_returns: True
+standardise_rewards: True
+use_rnn: False
+q_nstep: 6
+critic_type: "critic_gnn"
+epochs: 4
+eps_clip: 0.2
+use_shared_gnn: False       # Use a distinct GNN for critic and agent
+
+use_graph_input: True       # Concatenate observation with graph specific features
+use_6_graph_input: False    # Use all of these features, not only the 6 most important ones
+hidden_dim_gnn: 24
+n_layers_gnn: 4
